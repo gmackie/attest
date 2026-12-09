@@ -94,7 +94,7 @@ const sepoliaConfig = {
   layer: "l1",
   testnet: true,
   writable: true,
-  // Same pair the hosted issuer uses (wrangler.jsonc, ATTE-27).
+  // Same pair the hosted issuer uses (apps/issuer/cloudflare.config.ts, ATTE-27).
   rpcUrls: [
     { name: "publicnode", url: "https://ethereum-sepolia-rpc.publicnode.com" },
     { name: "tenderly", url: "https://sepolia.gateway.tenderly.co" },

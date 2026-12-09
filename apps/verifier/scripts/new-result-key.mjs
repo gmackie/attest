@@ -7,7 +7,7 @@
  * Nothing is written to disk.
  *
  *   node apps/verifier/scripts/new-result-key.mjs [kid] [--merge <existing secret JSON file>]
- *   node apps/verifier/scripts/new-result-key.mjs | pnpm exec wrangler secret put RESULT_SIGNING_KEYS -c apps/verifier/wrangler.jsonc
+ *   node apps/verifier/scripts/new-result-key.mjs | pnpm --filter @attest/verifier-service exec cf workers secrets update RESULT_SIGNING_KEYS --worker attest-verifier --type secret_text
  *
  * For rotation, pass --merge with the current secret JSON (read from your password manager, not
  * this repo): the new key becomes active and existing keys stay published in the JWKS until removed.

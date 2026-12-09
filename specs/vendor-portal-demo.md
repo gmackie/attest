@@ -187,9 +187,9 @@ knows, never from the server.
 2. From the administrator account, call `setPublisher(logId, publisher)` on `DecisionLogAnchor`, with
    `logId = 0x6b0b609dfc1698b1d74ce391632963f26f2e8e658f85b133594967a3145a054c`. The contract has no plural
    `publishers` getter; check the setting with the `PublisherSet` event or `publisher(logId)`.
-3. Set the secret: `pnpm exec wrangler secret put DEMO_PEP_ANCHOR_KEY`, entering the 0x-prefixed 64-hex
+3. Set the secret: `pnpm --filter @attest/issuer exec cf workers secrets update DEMO_PEP_ANCHOR_KEY --worker attest-demo --type secret_text`, entering the 0x-prefixed 64-hex
    private key interactively. It is never logged, stored in the Durable Object or returned.
-4. `DEMO_PEP_ANCHOR` is already in `wrangler.jsonc`. To rotate the publisher, the administrator calls
+4. `DEMO_PEP_ANCHOR` is already in `apps/issuer/cloudflare.config.ts`. To rotate the publisher, the administrator calls
    `setPublisher` with the new address, and you replace the secret.
 
 The demo ledger's log name changed to `attest-demo-pep` with this work. Epoch 1 of that log is the first epoch
@@ -229,7 +229,7 @@ Who sees what:
 
 ## Configuration
 
-`attest-demo` (root `wrangler.jsonc`):
+`attest-demo` (`apps/issuer/cloudflare.config.ts`):
 
 | Name | Kind | Value |
 | --- | --- | --- |
@@ -251,8 +251,8 @@ Generate each key with `apps/issuer/scripts/new-demo-pep-key.mjs`. The script pr
 public JWK to stderr, together with the verifier entry to add. It writes nothing to disk.
 
 ```sh
-node apps/issuer/scripts/new-demo-pep-key.mjs request  | pnpm exec wrangler secret put DEMO_PEP_SIGNING_KEY
-node apps/issuer/scripts/new-demo-pep-key.mjs identity | pnpm exec wrangler secret put DEMO_IDENTITY_SIGNING_KEY
+node apps/issuer/scripts/new-demo-pep-key.mjs request  | pnpm --filter @attest/issuer exec cf workers secrets update DEMO_PEP_SIGNING_KEY --worker attest-demo --type secret_text
+node apps/issuer/scripts/new-demo-pep-key.mjs identity | pnpm --filter @attest/issuer exec cf workers secrets update DEMO_IDENTITY_SIGNING_KEY --worker attest-demo --type secret_text
 ```
 
 To rotate a key, pipe the current secret JSON from your password manager on stdin with `--merge-stdin`. The new
@@ -261,13 +261,13 @@ current secret is never written to disk:
 
 ```sh
 pbpaste | node apps/issuer/scripts/new-demo-pep-key.mjs request --merge-stdin \
-  | pnpm exec wrangler secret put DEMO_PEP_SIGNING_KEY
+  | pnpm --filter @attest/issuer exec cf workers secrets update DEMO_PEP_SIGNING_KEY --worker attest-demo --type secret_text
 ```
 
 Clear the clipboard afterwards. Add the new `kid` to the verifier's `TRUSTED_PEPS` before the PEP signs with
 it.
 
-On `attest-verifier` (`apps/verifier/wrangler.jsonc`):
+On `attest-verifier` (`apps/verifier/cloudflare.config.ts`):
 - `TRUSTED_PEPS` gets `{"issuer": "https://attest.gmac.io/api/demo-pep", "keys": [{"kid", "publicKey"}]}` from
   the request key's stderr.
 - `IDENTITY_PROVIDERS` gets `{"issuer": "https://attest.gmac.io/api/demo-pep/identity", "jwksUri":

@@ -1,5 +1,30 @@
 app: attest
 server: https://forgegraf.com
+
+stages:
+  - name: production
+    targets:
+      - name: web
+        platform: cloudflare-workers
+        nodeId: 9e73e056-399b-4900-9b10-6ede023f2adc  # hetzner-build
+        config:
+          workerName: attest-demo
+          appDir: apps/issuer
+          deployTool: cf
+          buildCommand: pnpm --dir ../.. build
+          healthCheckUrl: https://attest.gmac.io/api/v3/institutions
+          syncSecrets: false
+      - name: verifier
+        platform: cloudflare-workers
+        nodeId: 9e73e056-399b-4900-9b10-6ede023f2adc  # hetzner-build
+        config:
+          workerName: attest-verifier
+          appDir: apps/verifier
+          deployTool: cf
+          buildCommand: pnpm --dir ../.. --filter @attest/contracts build
+          healthCheckUrl: https://verify.attest.gmac.io/health
+          syncSecrets: false
+
 health:
   url: https://attest.gmac.io/api/v3/institutions
   interval: 60

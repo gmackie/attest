@@ -12,15 +12,15 @@ Use the `forge` remote to publish native changesets and PRs. Include the owning 
 
 ## Production target
 
-The production `web` target uses platform `cloudflare-workers` on the online `hetzner-fg` agent. Its worker is **attest-demo**, its app directory is the repository root, its build command is `pnpm build`, and its deploy command is `pnpm exec wrangler deploy`. The authoritative domain/bindings/migrations remain in `wrangler.jsonc`.
+The production `web` and `verifier` targets use `deployTool: cf` on `hetzner-build`. **attest-demo** builds in `apps/issuer` after `pnpm --dir ../.. build` produces the web assets. **attest-verifier** builds in `apps/verifier` after contract compilation. Each Worker package declares its domain, bindings, and Durable Object exports in `cloudflare.config.ts`.
 
 The configured health URL is `https://attest.gmac.io/api/v3/institutions`. Additional delivery verification must check both v2/v3 institution directories, configured issuer services, live setup rendering and build asset hashes. The existing Cloudflare workspace integration has the matching account ID. `syncSecrets=false` preserves the existing separately provisioned `INSTITUTION_WALLETS` and `INDUSTRY_WALLETS`; deployment does not regenerate institution identities or copy secrets into source.
 
-After all exact-revision checks pass, approve the native PR through `forge pr approve`, verify approval, and merge. Run `forge deploy create production --target web`; record the ForgeGraph deployment ID, source SHA, actual Cloudflare version, complete required target inventory and passing health evidence. The workspace Kanbanger integration is enabled; verify receipt consumption and issue readback rather than assuming linkage implies synchronization.
+After all exact-revision checks pass, approve the native PR through `forge pr approve`, verify approval, and merge. For a manual production deployment, run `forge deploy create production` to deploy both targets. Record both ForgeGraph deployment IDs, the source SHA, Cloudflare versions, and passing health evidence. Verify that Kanbanger processed the production receipts.
 
 ## Boundaries and recovery
 
-No staging target is configured; staging must receive a separate Worker and domain before deployment. Do not deploy the production wrangler configuration to an unconfigured stage. External Sepolia registry activation and wallet funding remain separate requirements in GMA-727/GMA-750/ATTE-4. The mandate library added in PR #3 is not imported by the Attest website or issuer; its runtime consumer is Gatekeeper.
+Staging requires a separate Worker and domain. External Sepolia registry activation and wallet funding remain separate requirements in GMA-727/GMA-750/ATTE-4. The mandate library added in PR #3 is not imported by the Attest website or issuer; its runtime consumer is Gatekeeper.
 
 Use `forge deploy rollback <deployment-id>` for a failed managed deployment and verify live health after rollback. The pre-enrollment successful Cloudflare version was `9891a8cb-1231-446b-bbfb-ef2808704eab`; this identifies the prior artifact, not a ForgeGraph-managed deployment.
 

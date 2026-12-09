@@ -10,6 +10,7 @@ contracts/artifacts/
 .DS_Store
 
 .wrangler/
+.cloudflare/
 
 # Local wallet CLI demo state
 attest-wallet-demo.json

@@ -134,18 +134,18 @@ The demo is hosted as static assets on Cloudflare Workers at `attest.gmac.io`.
 The browser evaluates synthetic evidence and generates proofs locally; there is
 no server wallet, upload endpoint or production issuer integration.
 
-With Node 24+, pnpm and access to the configured Cloudflare account:
+With Node 26.13.1, pnpm and access to the configured Cloudflare account:
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm exec wrangler login
+pnpm --filter @attest/issuer exec cf auth login
 pnpm deploy:web
 ```
 
 `pnpm deploy:web` runs all quality gates, builds the assets, and deploys the
-`attest-demo` Worker and its custom domain from `wrangler.jsonc`. Cloudflare
+`attest-demo` Worker and its custom domain from `apps/issuer/cloudflare.config.ts`. Cloudflare
 credentials remain in the operator's environment, never in this repository.
-Deployments are manual; opening or merging the PR does not automatically deploy.
+Use the ForgeGraph delivery runbook for managed production deployments.
 
 ## Guided stories and reference kernel
 

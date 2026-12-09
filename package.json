@@ -4,7 +4,12 @@
   "type": "module",
   "engines": {
     "node": "^26.13.1",
-    "pnpm": "^12.21.0"
+    "pnpm": "^12.21.0",
+    "runtime": {
+      "name": "node",
+      "version": "26.13.1",
+      "onFail": "download"
+    }
   },
   "packageManager": "pnpm@12.21.0",
   "scripts": {
@@ -14,9 +19,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "proof:smoke": "pnpm --filter @attest/proofs proof:smoke",
-    "check": "pnpm lint && pnpm --filter @attest/contracts build && pnpm typecheck && pnpm test && pnpm build",
+    "check": "pnpm lint && pnpm --filter @attest/contracts build && pnpm typecheck && pnpm test && pnpm build && pnpm check:workers",
+    "check:workers": "pnpm --filter @attest/issuer exec cf deploy --dry-run --no-provision && pnpm --filter @attest/verifier-service deploy:dry-run",
     "lint": "oxlint --type-aware",
-    "deploy:web": "pnpm check && wrangler deploy",
+    "deploy:web": "pnpm check && pnpm --filter @attest/issuer exec cf deploy",
     "attest": "tsx packages/cli/src/launch.mjs"
   },
   "devDependencies": {
@@ -27,7 +33,6 @@
     "oxlint-tsgolint": "7.0.2007",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
-    "vitest": "5.1.1",
-    "wrangler": "4.164.0"
+    "vitest": "5.1.1"
   }
 }

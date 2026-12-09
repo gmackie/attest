@@ -211,7 +211,7 @@ To generate a result key, run:
 
 ```sh
 node apps/verifier/scripts/new-result-key.mjs [kid] [--merge current-secret.json] \
-  | pnpm exec wrangler secret put RESULT_SIGNING_KEYS -c apps/verifier/wrangler.jsonc
+  | pnpm --filter @attest/verifier-service exec cf workers secrets update RESULT_SIGNING_KEYS --worker attest-verifier --type secret_text
 ```
 
 The script prints the secret JSON to stdout and the public JWK to stderr. It never writes a file.

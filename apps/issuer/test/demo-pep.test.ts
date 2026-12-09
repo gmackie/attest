@@ -112,8 +112,8 @@ beforeEach(() => {
 describe("demo PEP configuration", () => {
   it("pins the verifier catalog's digest for demo.insurance.cgl.min-2m", async () => {
     expect(await requirementDigest(cglMin2m.definition)).toBe(DIGEST);
-    const root = (await import("node:fs")).readFileSync(path.resolve(import.meta.dirname, "../../../wrangler.jsonc"), "utf8");
-    expect(root).toContain(DIGEST);
+    const config = (await import("node:fs")).readFileSync(path.resolve(import.meta.dirname, "../cloudflare.config.ts"), "utf8");
+    expect(config).toContain(DIGEST);
   });
   it("fails closed on private key material in the pinned verifier keys", async () => {
     const bad = makeEnv({ DEMO_PEP_VERIFIER: verifierPin({ keys: [{ kid: "v", publicKey: verifierKey.privateKey }] }) });

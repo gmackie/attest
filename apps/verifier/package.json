@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "deploy:dry-run": "wrangler deploy --dry-run -c wrangler.jsonc --outdir /tmp/verifier-dry",
+    "deploy:dry-run": "cf deploy --dry-run --no-provision",
     "new-result-key": "node scripts/new-result-key.mjs"
   },
   "dependencies": {
@@ -23,6 +23,8 @@
     "viem": "2.58.0"
   },
   "devDependencies": {
-    "@pcd/proto-pod-gpc-artifacts": "0.13.0"
+    "@pcd/proto-pod-gpc-artifacts": "0.13.0",
+    "cf": "1.0.0-rc.7",
+    "wrangler": "^4.171.0"
   }
 }

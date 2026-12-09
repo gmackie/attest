@@ -6,13 +6,13 @@
  * stderr: the public JWK (kid, alg, use) and the attest-verifier entry to add (TRUSTED_PEPS for the
  *         request key, IDENTITY_PROVIDERS for the identity key). Nothing is written to disk.
  *
- *   node apps/issuer/scripts/new-demo-pep-key.mjs request  | pnpm exec wrangler secret put DEMO_PEP_SIGNING_KEY
- *   node apps/issuer/scripts/new-demo-pep-key.mjs identity | pnpm exec wrangler secret put DEMO_IDENTITY_SIGNING_KEY
+ *   node apps/issuer/scripts/new-demo-pep-key.mjs request  | pnpm --filter @attest/issuer exec cf workers secrets update DEMO_PEP_SIGNING_KEY --worker attest-demo --type secret_text
+ *   node apps/issuer/scripts/new-demo-pep-key.mjs identity | pnpm --filter @attest/issuer exec cf workers secrets update DEMO_IDENTITY_SIGNING_KEY --worker attest-demo --type secret_text
  *
  * Rotation: pass the current secret JSON on stdin with --merge-stdin, straight from your password manager,
  * so it never touches the disk. The new key becomes active; old keys stay published until removed:
  *
- *   pbpaste | node apps/issuer/scripts/new-demo-pep-key.mjs request --merge-stdin | pnpm exec wrangler secret put DEMO_PEP_SIGNING_KEY
+ *   pbpaste | node apps/issuer/scripts/new-demo-pep-key.mjs request --merge-stdin | pnpm --filter @attest/issuer exec cf workers secrets update DEMO_PEP_SIGNING_KEY --worker attest-demo --type secret_text
  *
  * Options: --kid <kid>, --issuer <demo PEP issuer> (default https://attest.gmac.io/api/demo-pep),
  *          --verifier <verifier id> (default https://verify.attest.gmac.io).
